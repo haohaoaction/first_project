@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: online-shopping
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce_db?useSSL=false&serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:MySuperSecretKeyForOnlineShoppingSystem123!}
+  expiration: 86400000  # 24 hours in milliseconds
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
